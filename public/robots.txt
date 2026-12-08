@@ -1,0 +1,19 @@
+# robots.txt for The Pit Gym
+# Tells search-engine bots which parts of the site they should NOT visit.
+# (This is a polite request, not security. Real protection is the login + .htaccess.)
+
+User-agent: *
+
+# Private areas (XAMPP paths)
+Disallow: /gym/admin/
+Disallow: /gym/includes/
+Disallow: /gym/database/
+Disallow: /gym/public/system-check.php
+
+# Same areas for a live site where the folders sit at the domain root
+Disallow: /admin/
+Disallow: /includes/
+Disallow: /database/
+
+# Where the list of pages is
+Sitemap: http://localhost/gym/public/sitemap.xml

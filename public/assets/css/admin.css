@@ -1,0 +1,90 @@
+/* ==========================================================================
+   THE PIT GYM — Admin portal styles
+   Loaded AFTER style.css, so it reuses the same colours, fonts, buttons, forms and tables.
+   Sections: 1 page frame, 2 top bar, 3 dashboard cards, 4 panels & lists, 5 login screen
+   ========================================================================== */
+
+/* ---------- 1. Page frame ---------- */
+.admin-body { min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); }
+.admin-main { flex: 1; padding-block: var(--space-4) var(--space-5); }
+.admin-title { font-size: clamp(1.6rem, 3vw + 0.6rem, 2.4rem); margin-bottom: 0.35rem; }
+.admin-sub { color: var(--muted); margin-bottom: var(--space-4); }
+.admin-foot { padding-block: var(--space-3); border-top: 1px solid var(--line-soft); font-size: var(--fs-xs); color: var(--muted); }
+
+/* ---------- 2. Top bar ---------- */
+.admin-bar { background: var(--bg-footer); border-bottom: 1px solid var(--line-soft); }
+.admin-bar__inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); padding-block: 0.9rem; }
+.admin-bar .logo { font-family: var(--font-head); font-weight: 800; font-size: 1.15rem; letter-spacing: 0.04em; color: var(--text); }
+.admin-bar .logo span { color: var(--gold); }
+.admin-bar__tag { padding: 0.15rem 0.55rem; border: 1px solid var(--line); border-radius: var(--radius); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light); }
+.admin-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-left: auto; align-items: center; }
+.admin-nav a, .admin-nav button { font: inherit; font-size: var(--fs-sm); color: var(--muted); background: none; border: 0; padding: 0.35rem 0; cursor: pointer; border-bottom: 1px solid transparent; }
+.admin-nav a:hover, .admin-nav button:hover { color: var(--text); }
+.admin-nav a[aria-current="page"] { color: var(--gold-light); border-bottom-color: var(--gold-light); }
+.admin-nav form { margin: 0; }
+.admin-user { font-size: var(--fs-xs); color: var(--muted); }
+
+/* ---------- 3. Dashboard cards ---------- */
+.admin-stats { display: grid; gap: var(--space-2); grid-template-columns: repeat(2, 1fr); margin-bottom: var(--space-4); }
+@media (min-width: 900px) { .admin-stats { grid-template-columns: repeat(4, 1fr); } }
+.admin-stat { padding: var(--space-3) var(--space-2); background: var(--bg-2); border: 1px solid var(--line-soft); border-radius: var(--radius); }
+.admin-stat--alert { border-color: var(--gold); }
+.admin-stat__num { font-family: var(--font-head); font-weight: 800; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1; color: var(--gold-light); }
+.admin-stat__label { margin-top: 0.6rem; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.admin-stat__hint { margin: 0.35rem 0 0; font-size: var(--fs-xs); color: var(--muted); }
+
+/* ---------- 4. Panels & lists ---------- */
+.admin-panel { padding: var(--space-3); background: var(--bg-2); border: 1px solid var(--line-soft); border-radius: var(--radius); }
+.admin-panel + .admin-panel { margin-top: var(--space-3); }
+.admin-panel h2 { font-size: var(--fs-h3); }
+.admin-panel .table td { vertical-align: top; }
+.pill { display: inline-block; padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.pill--new  { background: var(--gold); color: var(--on-accent); }
+.pill--read { border: 1px solid var(--line-soft); color: var(--muted); }
+
+/* ---------- 5. Login screen ---------- */
+.admin-login { min-height: 100vh; display: grid; place-items: center; padding: var(--space-3) 1.25rem; }
+.admin-login__card { width: 100%; max-width: 420px; padding: var(--space-4) var(--space-3); background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.admin-login__card h1 { font-size: 1.6rem; margin-bottom: 0.35rem; }
+.admin-login__logo { display: block; margin-bottom: var(--space-3); font-family: var(--font-head); font-weight: 800; letter-spacing: 0.04em; color: var(--text); }
+.admin-login__logo span { color: var(--gold); }
+.admin-login__back { margin: var(--space-3) 0 0; font-size: var(--fs-xs); text-align: center; }
+
+
+/* ---------- 6. Lists, forms and buttons (Task 12) ---------- */
+.admin-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-2); margin-bottom: var(--space-3); }
+.admin-head .admin-title, .admin-head .admin-sub { margin-bottom: 0; }
+.admin-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.admin-actions form { margin: 0; }
+.btn--danger { background: transparent; color: var(--danger); border-color: var(--danger); }
+.btn--danger:hover { background: var(--danger); border-color: var(--danger); color: var(--on-accent); }
+.admin-thumb { display: block; width: 64px; height: 48px; object-fit: cover; border-radius: var(--radius); background: var(--bg-3); }
+.admin-form { max-width: 760px; }
+.admin-form__row { display: grid; gap: 0 var(--space-3); }
+@media (min-width: 640px) {
+  .admin-form__row--2 { grid-template-columns: 1fr 1fr; }
+  .admin-form__row--3 { grid-template-columns: repeat(3, 1fr); }
+}
+.form-hint { margin: 0.4rem 0 0; font-size: var(--fs-xs); color: var(--muted); }
+.admin-checks { margin: 0 0 var(--space-3); padding: 0; border: 0; }
+.check { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.8rem; font-size: var(--fs-sm); color: var(--text); cursor: pointer; }
+.check input { width: 1.1rem; height: 1.1rem; accent-color: var(--gold); }
+.pill--off { border: 1px solid var(--line-soft); color: var(--muted); }
+
+
+/* ---------- 7. Enquiries inbox (Task 12) ---------- */
+.enq { margin-bottom: var(--space-2); padding: var(--space-3); background: var(--bg-2); border: 1px solid var(--line-soft); border-radius: var(--radius); }
+.enq--new { border-color: var(--gold); }
+.enq__top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-1) var(--space-2); }
+.enq__name { margin: 0; font-size: var(--fs-h3); }
+.enq__meta { margin: 0.25rem 0; font-size: var(--fs-sm); color: var(--muted); overflow-wrap: anywhere; }
+.enq__meta a { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.enq__msg { margin: var(--space-2) 0; overflow-wrap: anywhere; }
+
+
+/* ---------- 8. Dashboard cards as links (Task 12) ---------- */
+a.admin-stat { display: block; color: inherit; text-decoration: none; transition: border-color 0.2s ease, transform 0.2s ease; }
+a.admin-stat:hover, a.admin-stat:focus-visible { border-color: var(--gold-light); }
+.admin-stat > span { display: block; }
+.admin-stat__hint { margin: 0.35rem 0 0; }
+.admin-panel .table a { color: var(--text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }

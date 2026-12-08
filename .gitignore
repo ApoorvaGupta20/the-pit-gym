@@ -1,0 +1,17 @@
+# Real config with DB credentials: never commit
+includes/config.php
+
+# Local / editor / OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp
+*.bak
+*.zip
+
+# Temporary files from this project
+public/mobile.html
+public/system-check.php

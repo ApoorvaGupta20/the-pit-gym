@@ -1,0 +1,3 @@
+# Show our own 404 page (public/404.php) instead of the plain Apache one.
+# Path is for XAMPP at http://localhost/gym/public/ . On a live domain that serves /public as the web root, use:  ErrorDocument 404 /404.php
+ErrorDocument 404 /gym/public/404.php

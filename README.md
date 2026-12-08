@@ -1,6 +1,11 @@
 # The Pit Gym
 
 A luxury gym website built as a sample/portfolio project: plain HTML, CSS, vanilla JavaScript, PHP 8 and MySQL. No frameworks, no Composer.
+## Screenshots
+
+![Home page](screenshots/homepage.png)
+![footer page](screenshots/footer.png)
+![Admin dashboard](screenshots/dashboardadmin.png)
 
 Design: deep green, cream and terracotta orange, with Archivo and Outfit fonts. Mobile-first, one main call to action per screen ("Book Free Trial").
 
